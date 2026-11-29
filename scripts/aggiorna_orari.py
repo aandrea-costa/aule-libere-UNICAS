@@ -38,8 +38,19 @@ ROMA = ZoneInfo("Europe/Rome")
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
+BROWSER = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
+                  "Chrome/131.0.0.0 Safari/537.36",
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,application/pdf,*/*;q=0.8",
+    "Accept-Language": "it-IT,it;q=0.9,en;q=0.8",
+    "Referer": "https://www.unicas.it/",
+}
 HTTP = requests.Session()
-HTTP.headers["User-Agent"] = "Mozilla/5.0 (compatible; aule-libere-unicas/1.0)"
+HTTP.headers.update(BROWSER)
+try:  # imita anche l'impronta di rete di Chrome: serve se il sito blocca i programmi automatici
+    from curl_cffi import requests as CHROME
+except ImportError:
+    CHROME = None
 
 GIORNI = {
     "lunedi": 0, "monday": 0, "martedi": 1, "tuesday": 1, "mercoledi": 2, "wednesday": 2,
@@ -61,9 +72,24 @@ def norm(s: str) -> str:
 
 
 def scarica(url: str) -> bytes:
+    """Scarica una pagina o un PDF. Se il sito risponde 'vietato', riprova presentandosi come Chrome."""
+    tentativi = []
     r = HTTP.get(url, timeout=60)
-    r.raise_for_status()
-    return r.content
+    if r.ok:
+        return r.content
+    tentativi.append(f"requests {r.status_code} (server: {r.headers.get('server', '?')})")
+    if CHROME is not None:
+        for profilo in ("chrome", "safari", "firefox"):
+            try:
+                r2 = CHROME.get(url, impersonate=profilo, headers={"Accept-Language": BROWSER["Accept-Language"]},
+                                timeout=60)
+            except Exception as e:
+                tentativi.append(f"{profilo}: {e}")
+                continue
+            if r2.status_code == 200:
+                return r2.content
+            tentativi.append(f"{profilo} {r2.status_code}")
+    raise RuntimeError(f"il sito UNICAS ha rifiutato la richiesta per {url} [{'; '.join(tentativi)}]")
 
 
 def pagina(url: str) -> BeautifulSoup:
