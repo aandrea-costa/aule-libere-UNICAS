@@ -1,6 +1,6 @@
 {
- "ultimo_controllo": null,
- "esito": "attesa",
- "messaggio": "In attesa del primo aggiornamento automatico degli orari.",
+ "ultimo_controllo": "2026-11-29T15:13+01:00",
+ "esito": "errore",
+ "messaggio": "Aggiornamento non riuscito: 403 Client Error: Forbidden for url: https://www.unicas.it/didattica/segreterie-didattiche/ufficio-per-la-didattica-area-di-ingegneria/orario-delle-lezioni/. Il sito mostra gli ultimi dati salvati.",
  "avvisi": []
 }
