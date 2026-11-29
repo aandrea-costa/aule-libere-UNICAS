@@ -1,59 +1,33 @@
-# Ogni notte scarica gli orari di Ingegneria UNICAS, aggiorna i dati e pubblica il sito.
-name: Aggiorna orari e pubblica il sito
+# Pubblica il sito su GitHub Pages a ogni push.
+# Gli orari NON si scaricano qui: il sito UNICAS blocca i server di GitHub (errore 403).
+# Li scarica ogni notte il Mac con scripts/aggiorna_da_mac.sh, che poi fa il push dei dati.
+name: Pubblica il sito
 
 on:
-  schedule:
-    - cron: "23 2 * * *"   # ogni notte verso le 3-4 (ora italiana)
-  workflow_dispatch:        # pulsante "Run workflow" per lanciarlo a mano
   push:
-    branches: [main]        # e ogni volta che modifichi i file
+    branches: [main]
+  workflow_dispatch:        # pulsante "Run workflow" per ripubblicare a mano
 
 permissions:
-  contents: write
+  contents: read
   pages: write
   id-token: write
 
 concurrency:
-  group: aggiorna
-  cancel-in-progress: false
+  group: pages
+  cancel-in-progress: true
 
 jobs:
-  aggiorna:
+  pubblica:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: main   # sempre l'ultima versione, anche se un'esecuzione precedente ha appena salvato dei dati
-
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - name: Installa le librerie
-        run: pip install -r requirements.txt
-
-      - name: Scarica e legge gli orari
-        run: python scripts/aggiorna_orari.py
-
-      - name: Salva i dati aggiornati
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
-          git add data/
-          git diff --cached --quiet && exit 0
-          git commit -m "Aggiorna orari aule"
-          git pull --rebase -X theirs origin main
-          git push origin HEAD:main
-
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
       - id: deploy
         uses: actions/deploy-pages@v4
-
-      - name: Segnala se l'aggiornamento non è riuscito
-        run: python -c "import json,sys; s=json.load(open('data/stato.json')); print(s['messaggio']); sys.exit(s['esito']=='errore')"

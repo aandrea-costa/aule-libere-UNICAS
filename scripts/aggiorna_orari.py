@@ -117,8 +117,12 @@ def aggiorna_aule() -> list[dict]:
         nuove, tipo = [], "Didattica"
         for el in soup.find_all(["h1", "h2", "h3", "h4", "h5", "strong", "p", "tr"]):
             if el.name != "tr":
-                if "informatic" in el.get_text(" ").lower() and len(el.get_text()) < 80:
-                    tipo = "Informatica"
+                t = el.get_text(" ").lower()
+                if el.name != "h1" and len(t) < 80:  # h1 = titolo "Aule didattiche e informatiche"
+                    if "informatic" in t and "didattic" not in t:
+                        tipo = "Informatica"
+                    elif "didattic" in t and "informatic" not in t:
+                        tipo = "Didattica"
                 continue
             celle = [c.get_text(" ", strip=True) for c in el.find_all(["td", "th"])]
             if len(celle) < 2:
@@ -227,128 +231,118 @@ def date_lezioni(soup: BeautifulSoup, anno: int, sem: int) -> dict | None:
 
 
 # --------------------------------------------------------------------------- lettura della griglia
+# Formato dei PDF (dal 2026/27): una pagina per corso di laurea, le ore in colonna in alto
+# ("ora 09:00 10:00 ..." oppure "time 9:00 AM ..."), i giorni in riga a sinistra. Sotto ogni giorno
+# ci sono le righe con il nome dei corsi e poi una riga "aula"/"room" con le aule, ora per ora.
+ETICHETTE_ORA = {"ora", "orario", "time", "hour", "hours"}
+ETICHETTE_AULA = {"aula", "aule", "room", "rooms"}
+
+
 def centro(o) -> tuple[float, float]:
     return (o["x0"] + o["x1"]) / 2, (o["top"] + o["bottom"]) / 2
 
 
-def riquadri(page) -> list[tuple[float, float, float, float]]:
-    """Tutte le celle (anche unite) e i rettangoli disegnati nella pagina."""
-    boxes = []
-    try:
-        for t in page.find_tables():
-            boxes += [tuple(c) for c in t.cells]
-    except Exception:
-        pass
-    for r in page.rects:
-        if r["width"] > 8 and r["height"] > 6:
-            boxes.append((r["x0"], r["top"], r["x1"], r["bottom"]))
-    return boxes
+def stessa_riga(a, b, tol=3.5) -> bool:
+    return abs(centro(a)[1] - centro(b)[1]) < tol
 
 
-def box_minimo(boxes, x, y, max_w, max_h, min_h=0):
-    cand = [b for b in boxes
-            if b[0] - 0.5 <= x <= b[2] + 0.5 and b[1] - 0.5 <= y <= b[3] + 0.5
-            and (b[2] - b[0]) <= max_w and min_h <= (b[3] - b[1]) <= max_h]
-    return min(cand, key=lambda b: (b[2] - b[0]) * (b[3] - b[1])) if cand else None
-
-
-def griglie(words, boxes, page_bottom):
-    """Trova le intestazioni dei giorni e le etichette delle ore di ogni griglia della pagina."""
-    giorni = [(w, GIORNI[norm(w["text"])]) for w in words if norm(w["text"]) in GIORNI]
-    righe = []
-    for w, g in sorted(giorni, key=lambda t: t[0]["top"]):
-        if righe and abs(righe[-1][0][0]["top"] - w["top"]) < 4:
-            righe[-1].append((w, g))
-        else:
-            righe.append([(w, g)])
-    righe = [r for r in righe if len({g for _, g in r}) >= 3]
-    out = []
-    for i, riga in enumerate(righe):
-        riga = sorted({g: w for w, g in riga}.items())  # un'intestazione per giorno
-        cx = [centro(w)[0] for _, w in riga]
-        passo = statistics.median([b - a for a, b in zip(cx, cx[1:])]) if len(cx) > 1 else 100
-        colonne = []
-        for j, (g, w) in enumerate(riga):
-            b = box_minimo(boxes, *centro(w), max_w=passo * 1.6, max_h=60)
-            if b:
-                x0, x1 = b[0], b[2]
-            else:
-                x0 = (cx[j - 1] + cx[j]) / 2 if j else cx[j] - passo / 2
-                x1 = (cx[j] + cx[j + 1]) / 2 if j + 1 < len(cx) else cx[j] + passo / 2
-            colonne.append({"giorno": g, "x0": x0, "x1": x1})
-        top = max(w["bottom"] for _, w in riga)
-        bottom = righe[i + 1][0][0]["top"] - 2 if i + 1 < len(righe) else page_bottom
-        sinistra = min(c["x0"] for c in colonne)
-
-        # etichette delle ore, a sinistra della prima colonna
-        etichette = []
-        for w in words:
-            m = RE_ORA.match(w["text"])
-            if not m or not (top - 2 < w["top"] < bottom) or w["x1"] > sinistra + passo * 0.3:
-                continue
-            h, mi = int(m.group(1)), int(m.group(2))
-            if 7 <= h <= 22 and mi < 60:
-                fine = int(m.group(3)) * 60 + int(m.group(4)) if m.group(3) else None
-                etichette.append((centro(w)[1], h * 60 + mi, fine, w))
-        etichette.sort()
-        dedup = []
-        for e in etichette:
-            if not dedup or abs(dedup[-1][0] - e[0]) > 3:
-                dedup.append(e)
-        if len(dedup) < 3:
+def colonne_ore(words, page) -> tuple[list[dict], float] | None:
+    """Trova la riga d'intestazione con le ore e restituisce le colonne (x0, x1, da, a)."""
+    ore = []
+    for w in words:
+        m = re.fullmatch(r"(\d{1,2})[:.](\d{2})", w["text"])
+        if not m:
             continue
-        cy = [e[0] for e in dedup]
-        alt = statistics.median([b - a for a, b in zip(cy, cy[1:])])
-        durata = statistics.median([b[1] - a[1] for a, b in zip(dedup, dedup[1:])]) or 60
-        slot = []
-        for k, (y, ini, fin, w) in enumerate(dedup):
-            b = box_minimo(boxes, centro(w)[0], y, max_w=passo * 1.5, max_h=alt * 1.4, min_h=alt * 0.5)
-            y0, y1 = (b[1], b[3]) if b else (y - alt / 2, y + alt / 2)
-            fine = fin or (dedup[k + 1][1] if k + 1 < len(dedup) else ini + durata)
-            slot.append({"y0": y0, "y1": y1, "da": ini, "a": fine})
-        out.append({"top": top, "bottom": bottom, "colonne": colonne, "slot": slot,
-                    "passo": passo, "alt": alt})
-    return out
+        h, mi = int(m.group(1)), int(m.group(2))
+        pm = any(v["text"].upper() == "PM" and stessa_riga(v, w) and 0 <= v["x0"] - w["x1"] < 20 for v in words)
+        if pm and h < 12:
+            h += 12
+        if 7 <= h <= 22 and mi < 60:
+            ore.append((w, h * 60 + mi))
+    righe: list[list] = []
+    for w, t in sorted(ore, key=lambda o: centro(o[0])[1]):
+        if righe and stessa_riga(righe[-1][0][0], w):
+            righe[-1].append((w, t))
+        else:
+            righe.append([(w, t)])
+    righe = [r for r in righe if len(r) >= 5]
+    if not righe:
+        return None
+    riga = sorted(righe[0], key=lambda o: o[0]["x0"])
+    passo = statistics.median([b[0]["x0"] - a[0]["x0"] for a, b in zip(riga, riga[1:])])
+    durata = statistics.median([b[1] - a[1] for a, b in zip(riga, riga[1:])]) or 60
+    # bordo sinistro di ogni colonna: la linea verticale della tabella subito a sinistra dell'ora
+    # (l'ora può essere allineata a sinistra o centrata nella cella); senza linee, l'inizio dell'ora
+    y_ora = centro(riga[0][0])[1]
+    linee = sorted(e["x0"] for e in page.edges
+                   if e["orientation"] == "v" and e["top"] - 2 <= y_ora <= e["bottom"] + 2)
+    bordi = []
+    for w, _ in riga:
+        cand = [x for x in linee if w["x0"] - passo * 0.6 < x <= w["x0"] + 1]
+        bordi.append(max(cand) if cand else w["x0"] - 2)
+    bordi.append(bordi[-1] + passo)
+    colonne = []
+    for j, (w, t) in enumerate(riga):
+        fine = riga[j + 1][1] if j + 1 < len(riga) else t + durata
+        colonne.append({"x0": bordi[j], "x1": bordi[j + 1], "da": t, "a": fine})
+    return colonne, max(w["bottom"] for w, _ in riga)
 
 
 def leggi_pagina(page, noti: set[str]) -> list[dict]:
     words = page.extract_words(keep_blank_chars=False, use_text_flow=False)
-    boxes = riquadri(page)
+    intestazione = " ".join(w["text"] for w in words if w["top"] < page.height * 0.25).lower()
+    if "frosinone" in intestazione:  # le aule di Frosinone non ci interessano
+        return []
+    trovato = colonne_ore(words, page)
+    if not trovato:
+        return []
+    colonne, sotto_ore = trovato
+    sinistra = colonne[0]["x0"]
+    a_sinistra = [w for w in words if w["x1"] <= sinistra + 4 and w["top"] > sotto_ore]
+    righe_aula = sorted((w for w in a_sinistra if norm(w["text"]) in ETICHETTE_AULA), key=lambda w: w["top"])
+    giorni = [(w, GIORNI[norm(w["text"])]) for w in a_sinistra if norm(w["text"]) in GIORNI]
+
+    def colonna(x):
+        return next((c for c in colonne if c["x0"] <= x < c["x1"]), None)
+
     lezioni = []
-    for gr in griglie(words, boxes, page.height):
-        x_min = min(c["x0"] for c in gr["colonne"])
-        x_max = max(c["x1"] for c in gr["colonne"])
-        for w in words:
-            x, y = centro(w)
-            if not (gr["top"] < y < gr["bottom"] and x_min <= x <= x_max):
-                continue
-            aule = codici_in(w["text"], noti)
-            if not aule:
-                continue
-            b = box_minimo(boxes, x, y, max_w=gr["passo"] * 1.6, max_h=gr["alt"] * 12, min_h=gr["alt"] * 0.4)
-            if b is None:  # nessun riquadro: consideriamo solo la fascia oraria della parola
-                b = (x - 1, y - 1, x + 1, y + 1)
-            occupati = [s for s in gr["slot"]
-                        if min(b[3], s["y1"]) - max(b[1], s["y0"]) > 0.5 * (s["y1"] - s["y0"])
-                        or s["y0"] <= y <= s["y1"] and b[3] - b[1] < 3]
-            if not occupati:
-                continue
-            col = max(gr["colonne"], key=lambda c: min(b[2], c["x1"]) - max(b[0], c["x0"])
-                      if b[2] - b[0] > 3 else -abs((c["x0"] + c["x1"]) / 2 - x))
-            # testo della lezione: le altre parole dentro lo stesso riquadro
-            if b[2] - b[0] > 3:
-                dentro = [v for v in words if b[0] <= centro(v)[0] <= b[2] and b[1] <= centro(v)[1] <= b[3]]
-            else:
-                s0 = occupati[0]
-                dentro = [v for v in words if col["x0"] <= centro(v)[0] <= col["x1"]
-                          and s0["y0"] <= centro(v)[1] <= s0["y1"]]
-            parti = [v["text"] for v in sorted(dentro, key=lambda v: (round(v["top"]), v["x0"]))
-                     if not codici_in(v["text"], noti) and v["text"] not in "+-–/"]
-            titolo = re.sub(r"\s+", " ", " ".join(parti)).strip(" -–:")[:90]
-            for aula in aule:
-                lezioni.append({"aula": aula, "giorno": col["giorno"], "da": occupati[0]["da"],
-                                "a": occupati[-1]["a"], "corso": titolo})
-    return lezioni
+    sopra = sotto_ore
+    for etichetta in righe_aula:
+        y_aula = etichetta["top"]
+        # il giorno è l'etichetta a sinistra tra la riga "aula" precedente e questa
+        g = [(w, d) for w, d in giorni if sopra - 2 < centro(w)[1] < etichetta["bottom"] + 2]
+        if g:
+            giorno = g[-1][1]
+            celle: dict[int, list] = {}
+            for w in words:
+                x, y = centro(w)
+                c = colonna(x)
+                if c is None or x < sinistra:
+                    continue
+                if stessa_riga(w, etichetta):
+                    celle.setdefault(colonne.index(c), [[], []])[1].append(w)
+                elif sopra + 1 < y < y_aula:
+                    celle.setdefault(colonne.index(c), [[], []])[0].append(w)
+            for k, (titolo_w, aule_w) in celle.items():
+                aule = codici_in(" ".join(w["text"] for w in sorted(aule_w, key=lambda w: w["x0"])), noti)
+                if not aule:
+                    continue
+                titolo = " ".join(w["text"] for w in sorted((w for w in titolo_w if w["text"] not in "\\+-–/"), key=lambda w: (round(w["top"]), w["x0"])))
+                titolo = re.sub(r"\s+", " ", titolo).strip(" -–:\\")[:90]
+                for aula in aule:
+                    lezioni.append({"aula": aula, "giorno": giorno, "da": colonne[k]["da"],
+                                    "a": colonne[k]["a"], "corso": titolo})
+        sopra = etichetta["bottom"]
+    # ore consecutive della stessa lezione nella stessa aula -> un'unica lezione
+    lezioni.sort(key=lambda l: (l["aula"], l["giorno"], l["da"]))
+    unite: list[dict] = []
+    for l in lezioni:
+        p = unite[-1] if unite else None
+        if p and (p["aula"], p["giorno"], p["corso"]) == (l["aula"], l["giorno"], l["corso"]) and p["a"] == l["da"]:
+            p["a"] = l["a"]
+        else:
+            unite.append(dict(l))
+    return unite
 
 
 def leggi_pdf(contenuto: bytes, noti: set[str]) -> list[dict]:
@@ -366,7 +360,14 @@ def unisci(lezioni: list[dict]) -> dict:
         lst = per_aula.setdefault(l["aula"], [])
         uguale = next((x for x in lst if x["g"] == l["giorno"] and x["da"] == l["da"] and x["a"] == l["a"]), None)
         if uguale:
-            if l["corso"] and l["corso"] not in uguale["corso"]:
+            # stesso corso scritto diversamente (es. "C O R S O" con lettere spaziate): tieni la versione più pulita
+            if l["corso"] and norm(l["corso"]) in norm(uguale["corso"]):
+                if norm(l["corso"]) == norm(uguale["corso"]) and l["corso"].count(" ") < uguale["corso"].count(" "):
+                    uguale["corso"] = l["corso"]
+                continue
+            if l["corso"] and norm(uguale["corso"]) in norm(l["corso"]):
+                uguale["corso"] = l["corso"][:160]
+            elif l["corso"]:
                 uguale["corso"] = (uguale["corso"] + " · " + l["corso"]).strip(" ·")[:160]
             continue
         lst.append({"g": l["giorno"], "da": l["da"], "a": l["a"], "corso": l["corso"], "fonte": l["fonte"]})

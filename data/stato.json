@@ -1,6 +1,6 @@
 {
- "ultimo_controllo": "2026-11-29T15:19+01:00",
- "esito": "errore",
- "messaggio": "Aggiornamento non riuscito: il sito UNICAS ha rifiutato la richiesta per https://www.unicas.it/didattica/segreterie-didattiche/ufficio-per-la-didattica-area-di-ingegneria/orario-delle-lezioni/ [requests 403 (server: CloudFront); chrome 403; safari 403; firefox 403]. Il sito mostra gli ultimi dati salvati.",
+ "ultimo_controllo": "2026-11-29T15:28+01:00",
+ "esito": "ok",
+ "messaggio": "Orari del 1° semestre 2026/2027 letti da 5 PDF.",
  "avvisi": []
 }

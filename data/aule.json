@@ -1,26 +1,170 @@
 [
-  {"codice": "1N.1", "nome": "1N.1", "posti": 66, "posizione": "1° piano nuovo edificio", "tipo": "Didattica"},
-  {"codice": "1N.2", "nome": "1N.2", "posti": 70, "posizione": "1° piano nuovo edificio", "tipo": "Didattica"},
-  {"codice": "1N.3", "nome": "1N.3", "posti": 93, "posizione": "1° piano nuovo edificio", "tipo": "Didattica"},
-  {"codice": "1N.4", "nome": "1N.4", "posti": 66, "posizione": "1° piano nuovo edificio", "tipo": "Didattica"},
-  {"codice": "1N.5", "nome": "1N.5", "posti": 110, "posizione": "1° piano nuovo edificio", "tipo": "Didattica"},
-  {"codice": "2N.1", "nome": "2N.1 - Aula Disegno", "posti": 33, "posizione": "2° piano nuovo edificio", "tipo": "Didattica"},
-  {"codice": "2N.2", "nome": "2N.2", "posti": 93, "posizione": "2° piano nuovo edificio", "tipo": "Didattica"},
-  {"codice": "2N.3", "nome": "2N.3", "posti": 160, "posizione": "2° piano nuovo edificio", "tipo": "Didattica"},
-  {"codice": "1.1", "nome": "1.1", "posti": 40, "posizione": "1° piano", "tipo": "Didattica"},
-  {"codice": "1.2", "nome": "1.2", "posti": 54, "posizione": "1° piano", "tipo": "Didattica"},
-  {"codice": "1.3", "nome": "1.3", "posti": 36, "posizione": "1° piano", "tipo": "Didattica"},
-  {"codice": "2.1", "nome": "2.1", "posti": 48, "posizione": "2° piano", "tipo": "Didattica"},
-  {"codice": "2.2", "nome": "2.2", "posti": 54, "posizione": "2° piano", "tipo": "Didattica"},
-  {"codice": "1S.1/A", "nome": "1S.1/A", "posti": 45, "posizione": "Piano seminterrato", "tipo": "Didattica"},
-  {"codice": "1S.1/B", "nome": "1S.1/B", "posti": 27, "posizione": "Piano seminterrato", "tipo": "Didattica"},
-  {"codice": "1S.2", "nome": "1S.2", "posti": 12, "posizione": "Piano seminterrato", "tipo": "Didattica"},
-  {"codice": "1S.3", "nome": "1S.3", "posti": 27, "posizione": "Piano seminterrato", "tipo": "Didattica"},
-  {"codice": "1S.4", "nome": "1S.4", "posti": 24, "posizione": "Piano seminterrato", "tipo": "Didattica"},
-  {"codice": "1S.5", "nome": "1S.5", "posti": 32, "posizione": "Piano seminterrato", "tipo": "Didattica"},
-  {"codice": "2S.1", "nome": "2S.1", "posti": 208, "posizione": "2° piano seminterrato", "tipo": "Didattica"},
-  {"codice": "2S.2", "nome": "2S.2", "posti": 150, "posizione": "2° piano seminterrato", "tipo": "Didattica"},
-  {"codice": "2S.3", "nome": "2S.3", "posti": 24, "posizione": "2° piano seminterrato", "tipo": "Informatica"},
-  {"codice": "2S.4", "nome": "2S.4", "posti": 46, "posizione": "2° piano seminterrato", "tipo": "Informatica"},
-  {"codice": "1.4", "nome": "1.4", "posti": 24, "posizione": "1° piano", "tipo": "Informatica"}
+ {
+  "codice": "1N.1",
+  "nome": "1N.1",
+  "posti": 66,
+  "posizione": "1° piano nuovo edificio",
+  "tipo": "Didattica"
+ },
+ {
+  "codice": "1N.2",
+  "nome": "1N.2",
+  "posti": 70,
+  "posizione": "1° piano nuovo edificio",
+  "tipo": "Didattica"
+ },
+ {
+  "codice": "1N.3",
+  "nome": "1N.3",
+  "posti": 93,
+  "posizione": "1° piano nuovo edificio",
+  "tipo": "Didattica"
+ },
+ {
+  "codice": "1N.4",
+  "nome": "1N.4",
+  "posti": 66,
+  "posizione": "1° piano nuovo edificio",
+  "tipo": "Didattica"
+ },
+ {
+  "codice": "1N.5",
+  "nome": "1N.5",
+  "posti": 110,
+  "posizione": "1° piano nuovo edificio",
+  "tipo": "Didattica"
+ },
+ {
+  "codice": "2N.1",
+  "nome": "2N.1 - Aula Disegno",
+  "posti": 33,
+  "posizione": "2° piano nuovo edificio",
+  "tipo": "Didattica"
+ },
+ {
+  "codice": "2N.2",
+  "nome": "2N.2",
+  "posti": 93,
+  "posizione": "2° piano nuovo edificio",
+  "tipo": "Didattica"
+ },
+ {
+  "codice": "2N.3",
+  "nome": "2N.3",
+  "posti": 160,
+  "posizione": "2° piano nuovo edificio",
+  "tipo": "Didattica"
+ },
+ {
+  "codice": "1.1",
+  "nome": "1.1",
+  "posti": 40,
+  "posizione": "1° piano",
+  "tipo": "Didattica"
+ },
+ {
+  "codice": "1.2",
+  "nome": "1.2",
+  "posti": 54,
+  "posizione": "1° piano",
+  "tipo": "Didattica"
+ },
+ {
+  "codice": "1.3",
+  "nome": "1.3",
+  "posti": 36,
+  "posizione": "1° piano",
+  "tipo": "Didattica"
+ },
+ {
+  "codice": "2.1",
+  "nome": "2.1",
+  "posti": 48,
+  "posizione": "2° piano",
+  "tipo": "Didattica"
+ },
+ {
+  "codice": "2.2",
+  "nome": "2.2",
+  "posti": 54,
+  "posizione": "2° piano",
+  "tipo": "Didattica"
+ },
+ {
+  "codice": "1S.1/A",
+  "nome": "1S.1/A",
+  "posti": 45,
+  "posizione": "piano seminterrato",
+  "tipo": "Didattica"
+ },
+ {
+  "codice": "1S.1/B",
+  "nome": "1S.1/B",
+  "posti": 27,
+  "posizione": "piano seminterrato",
+  "tipo": "Didattica"
+ },
+ {
+  "codice": "1S.2",
+  "nome": "1S.2",
+  "posti": 12,
+  "posizione": "piano seminterrato",
+  "tipo": "Didattica"
+ },
+ {
+  "codice": "1S.3",
+  "nome": "1S.3",
+  "posti": 27,
+  "posizione": "piano seminterrato",
+  "tipo": "Didattica"
+ },
+ {
+  "codice": "1S.4",
+  "nome": "1S.4",
+  "posti": 24,
+  "posizione": "piano seminterrato",
+  "tipo": "Didattica"
+ },
+ {
+  "codice": "1S.5",
+  "nome": "1S.5",
+  "posti": 32,
+  "posizione": "piano seminterrato",
+  "tipo": "Didattica"
+ },
+ {
+  "codice": "2S.1",
+  "nome": "2S.1",
+  "posti": 208,
+  "posizione": "2° piano seminterrato",
+  "tipo": "Didattica"
+ },
+ {
+  "codice": "2S.2",
+  "nome": "2S.2",
+  "posti": 150,
+  "posizione": "2° piano seminterrato",
+  "tipo": "Didattica"
+ },
+ {
+  "codice": "2S.4",
+  "nome": "2S.4",
+  "posti": 46,
+  "posizione": "2° piano seminterrato",
+  "tipo": "Informatica"
+ },
+ {
+  "codice": "2S.3",
+  "nome": "2S.3",
+  "posti": 24,
+  "posizione": "2° piano seminterrato",
+  "tipo": "Informatica"
+ },
+ {
+  "codice": "1.4",
+  "nome": "1.4",
+  "posti": 24,
+  "posizione": "1° piano",
+  "tipo": "Informatica"
+ }
 ]
