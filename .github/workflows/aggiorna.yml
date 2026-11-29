@@ -25,6 +25,8 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # sempre l'ultima versione, anche se un'esecuzione precedente ha appena salvato dei dati
 
       - uses: actions/setup-python@v5
         with:
@@ -41,7 +43,10 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
           git add data/
-          git diff --cached --quiet || (git commit -m "Aggiorna orari aule" && git push)
+          git diff --cached --quiet && exit 0
+          git commit -m "Aggiorna orari aule"
+          git pull --rebase -X theirs origin main
+          git push origin HEAD:main
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
