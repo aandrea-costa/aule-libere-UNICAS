@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aule libere · Ingegneria UNICAS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: chiaro e immediato, come la segnaletica di un edificio universitario.
+   IDEA: il tabellone degli arrivi e partenze, ma per le aule: stato e "fino alle" in grande.
+   PICTURE: il tabellone stesso, con una mini linea del tempo 8–20 per ogni aula.
+   COLOUR and TYPE: blu istituzionale pieno, bianco, verde segnale per "libera"; Barlow Condensed per orari e codici.
+   LAYOUT: banda blu con ora e riepilogo, filtri, poi il tabellone a righe; sotto 600px ogni riga si impila. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f4f6fa,#0b1220);--card:light-dark(#fff,#121b2e);--ink:light-dark(#0e1a2b,#e8edf6);
+  --muted:light-dark(#5b6678,#9aa6ba);--line:light-dark(#dfe4ec,#24314a);
+  --blu:#0b3d91;--blu2:light-dark(#0b3d91,#173f86);--free:light-dark(#0f8a4b,#35c27a);--freebg:light-dark(#e4f5ec,#10301f);
+  --busy:light-dark(#c2410c,#fb8a4c);--busybg:light-dark(#fdeee5,#3a1d0e);--track:light-dark(#eef1f6,#1b2740)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(22px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--blu2);color:#fff}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 32px;align-items:end}
+h1{font:700 clamp(30px,5vw,48px)/1.05 "Barlow Condensed","Arial Narrow",sans-serif;margin:0 0 6px;text-wrap:balance}
+.sub{margin:0;opacity:.85}
+.clock{text-align:right}
+.ora{font:700 clamp(48px,9vw,84px)/1 "Barlow Condensed","Arial Narrow",sans-serif;font-variant-numeric:tabular-nums}
+.data{opacity:.85;white-space:nowrap}
+.sum{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.pill{background:rgba(255,255,255,.12);border-radius:999px;padding:8px 16px;font-weight:600;white-space:nowrap}
+.pill b{font:700 22px "Barlow Condensed","Arial Narrow",sans-serif;margin-right:4px}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.ctrl label{font-size:14px;opacity:.85}
+select,input,button{font:inherit;font-size:16px;min-height:44px;border-radius:10px}
+.ctrl select,.ctrl input{background:#fff;color:#0e1a2b;border:0;padding:0 12px}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 16px;font-weight:600}
+.ctrl button{background:#fff;color:var(--blu);border:0}
+:focus-visible{outline:3px solid #ffbf47;outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.chip[aria-pressed=true]{background:var(--blu);color:#fff;border-color:var(--blu)}
+.bar input{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px;margin-left:auto;width:min(220px,100%)}
+.note{border-radius:12px;padding:12px 16px;margin-bottom:14px;background:var(--card);border:1px solid var(--line)}
+.note.warn{border-color:var(--busy)}
+.board{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.head,.row{display:grid;grid-template-columns:150px 170px minmax(0,1fr) minmax(180px,1.1fr);gap:16px;align-items:center;padding:12px 18px}
+.head{font-size:13px;color:var(--muted);border-bottom:1px solid var(--line)}
+.row{border-bottom:1px solid var(--line)}.row:last-child{border:0}
+.code{font:700 30px/1 "Barlow Condensed","Arial Narrow",sans-serif;white-space:nowrap}
+.where{font-size:13px;color:var(--muted);margin-top:4px}
+.st{display:inline-block;border-radius:8px;padding:3px 10px;font-weight:600;font-size:14px}
+.free .st{background:var(--freebg);color:var(--free)}.busy .st{background:var(--busybg);color:var(--busy)}
+.until{font:700 26px/1.1 "Barlow Condensed","Arial Narrow",sans-serif;white-space:nowrap;margin-top:4px}
+.free .until{color:var(--free)}.busy .until{color:var(--busy)}
+.what{font-size:14px;color:var(--muted)}.what b{color:var(--ink);font-weight:600}
+.tl{position:relative;height:22px;background:var(--track);border-radius:6px}
+.tl i{position:absolute;top:0;bottom:0;background:var(--busy);opacity:.75;border-radius:4px}
+.tl u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);text-decoration:none}
+.ticks{position:relative;height:16px;font-size:12px}
+.ticks div span{position:absolute;transform:translateX(-50%)}
+.empty{padding:28px;text-align:center;color:var(--muted)}
+footer{color:var(--muted);font-size:14px}
+footer a{color:inherit}
+@media(max-width:820px){.head{display:none}.row{grid-template-columns:minmax(0,1fr) auto;gap:6px 16px}
+  .row .tlc{grid-column:1/-1}.row .info{text-align:right}}
+@media(max-width:600px){.top{grid-template-columns:1fr}.clock{text-align:left}.bar input{margin-left:0;width:100%}}
+@media(prefers-reduced-motion:no-preference){.row{animation:in .3s ease both}@keyframes in{from{opacity:0;transform:translateY(4px)}}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <div class="top">
+    <div><h1>Aule libere · Ingegneria Cassino</h1><p class="sub" id="sub">Caricamento degli orari…</p></div>
+    <div class="clock"><div class="ora" id="ora">--:--</div><div class="data" id="data"></div></div>
+  </div>
+  <div class="sum" id="sum"></div>
+  <form class="ctrl" id="ctrl">
+    <label for="giorno">Controlla un altro momento</label>
+    <select id="giorno"><option value="0">Lunedì</option><option value="1">Martedì</option><option value="2">Mercoledì</option><option value="3">Giovedì</option><option value="4">Venerdì</option><option value="5">Sabato</option><option value="6">Domenica</option></select>
+    <input type="time" id="orario" step="900" aria-label="Orario">
+    <button type="button" id="adesso">Adesso</button>
+  </form>
+</div></header>
+
+<main class="band"><div class="wrap">
+  <div id="note"></div>
+  <div class="bar" role="group" aria-label="Filtri">
+    <button class="chip" data-f="stato" data-v="tutte" aria-pressed="true">Tutte</button>
+    <button class="chip" data-f="stato" data-v="libere" aria-pressed="false">Solo libere</button>
+    <button class="chip" data-f="stato" data-v="occupate" aria-pressed="false">Occupate</button>
+    <button class="chip" data-f="tipo" data-v="Informatica" aria-pressed="false">Solo informatiche</button>
+    <input type="search" id="cerca" placeholder="Cerca aula o corso" aria-label="Cerca aula o corso">
+  </div>
+  <div class="board">
+    <div class="head"><span>Aula</span><span>Stato</span><span>Oggi, 8–20</span><span>Dettagli</span></div>
+    <div class="ticks head" style="padding-block:0 4px;border:0" aria-hidden="true"></div>
+    <div id="rows"><div class="empty">Caricamento…</div></div>
+  </div>
+</div></main>
+
+<footer class="band"><div class="wrap" id="foot"></div></footer>
+
+<script>
+{
+const GIORNI = ["lunedì","martedì","mercoledì","giovedì","venerdì","sabato","domenica"];
+const T0 = 8*60, T1 = 20*60;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const hm = m => String(Math.floor(m/60)).padStart(2,"0") + ":" + String(m%60).padStart(2,"0");
+let aule = [], orari = {occupazione:{}}, stato = {};
+let filtro = {stato:"tutte", tipo:null, q:""}, manuale = null;
+
+function adessoRoma(){
+  const p = Object.fromEntries(new Intl.DateTimeFormat("it-IT",{timeZone:"Europe/Rome",weekday:"short",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"})
+    .formatToParts(new Date()).map(x => [x.type, x.value]));
+  const iso = `${p.year}-${p.month}-${p.day}`;
+  const g = (new Date(iso + "T12:00:00Z").getUTCDay() + 6) % 7;
+  return {iso, g, t: (+p.hour)*60 + (+p.minute)};
+}
+
+function blocchi(aula, g){
+  const lez = (orari.occupazione[aula] || []).filter(l => l.g === g).sort((a,b) => a.da - b.da);
+  const out = [];
+  for (const l of lez){
+    const u = out[out.length-1];
+    if (u && l.da <= u.a){ u.a = Math.max(u.a, l.a); if (l.corso && !u.corsi.includes(l.corso)) u.corsi.push(l.corso); }
+    else out.push({da:l.da, a:l.a, corsi: l.corso ? [l.corso] : []});
+  }
+  return out;
+}
+
+function calcola(aula, g, t, nessunaLezione){
+  const b = nessunaLezione ? [] : blocchi(aula.codice, g);
+  const ora = b.find(x => x.da <= t && t < x.a);
+  if (ora){
+    const dopo = b.find(x => x.da >= ora.a);
+    return {libera:false, fino:ora.a, corso:ora.corsi.join(" · "), poi: dopo ? dopo.da : null, b};
+  }
+  const prossima = b.find(x => x.da > t);
+  return {libera:true, fino: prossima ? prossima.da : null, corso: prossima ? prossima.corsi.join(" · ") : "", b};
+}
+
+function render(){
+  const now = adessoRoma();
+  const g = manuale ? manuale.g : now.g, t = manuale ? manuale.t : now.t;
+  const per = orari.periodo;
+  const fuori = !manuale && per && (now.iso < per.inizio || now.iso > per.fine);
+  const nessuna = g === 6 || fuori;
+  $("ora").textContent = hm(t);
+  $("data").textContent = manuale ? `${GIORNI[g]} · orario settimanale` :
+    new Intl.DateTimeFormat("it-IT",{timeZone:"Europe/Rome",weekday:"long",day:"numeric",month:"long"}).format(new Date());
+
+  const righe = aule.map(a => ({a, s: calcola(a, g, t, nessuna)}));
+  const libere = righe.filter(r => r.s.libera).length;
+  $("sum").innerHTML = `<span class="pill"><b>${libere}</b> libere</span><span class="pill"><b>${righe.length - libere}</b> occupate</span>` +
+    `<span class="pill"><b>${righe.filter(r => r.s.libera && r.a.tipo === "Informatica").length}</b> informatiche libere</span>`;
+
+  const note = [];
+  if (!orari.anno_accademico) note.push(["warn", "Gli orari non sono ancora stati scaricati: il primo aggiornamento automatico è in corso o deve ancora partire."]);
+  else if (fuori) note.push(["", `Oggi non ci sono lezioni secondo il calendario (periodo lezioni ${fmtData(per.inizio)} – ${fmtData(per.fine)}): tutte le aule risultano libere.`]);
+  else if (g >= 5 && !manuale) note.push(["", "Nel fine settimana non risultano lezioni in orario."]);
+  if (stato.esito === "errore" || stato.esito === "attesa" && orari.anno_accademico) note.push(["warn", esc(stato.messaggio)]);
+  $("note").innerHTML = note.map(([c, m]) => `<div class="note ${c}">${m}</div>`).join("");
+
+  const q = filtro.q.toLowerCase();
+  const vis = righe.filter(({a, s}) =>
+    (filtro.stato === "tutte" || (filtro.stato === "libere") === s.libera) &&
+    (!filtro.tipo || a.tipo === filtro.tipo) &&
+    (!q || (a.nome + " " + a.posizione + " " + s.b.flatMap(x => x.corsi).join(" ")).toLowerCase().includes(q)));
+  vis.sort((x, y) => (y.s.libera - x.s.libera) ||
+    (x.s.libera ? (y.s.fino ?? 9999) - (x.s.fino ?? 9999) : x.s.fino - y.s.fino) ||
+    x.a.codice.localeCompare(y.a.codice, "it", {numeric:true}));
+
+  const pos = m => ((Math.min(Math.max(m, T0), T1) - T0) / (T1 - T0) * 100).toFixed(2);
+  document.querySelector(".ticks").innerHTML = "<span></span><span></span>" + `<div style="position:relative">${[8,10,12,14,16,18,20].map(h => `<span style="left:${pos(h*60)}%">${h}</span>`).join("")}</div>`;
+  $("rows").innerHTML = vis.length ? vis.map(({a, s}) => `
+    <div class="row ${s.libera ? "free" : "busy"}">
+      <div><div class="code">${esc(a.codice)}</div><div class="where">${esc(a.posizione)} · ${esc(a.posti)} posti${a.tipo === "Informatica" ? " · informatica" : ""}</div></div>
+      <div class="info"><span class="st">${s.libera ? "Libera" : "Occupata"}</span>
+        <div class="until">${s.fino == null ? "fino a sera" : "fino alle " + hm(s.fino)}</div></div>
+      <div class="tlc"><div class="tl" role="img" aria-label="Lezioni di ${GIORNI[g]}: ${esc(s.b.map(x => hm(x.da) + "–" + hm(x.a)).join(", ") || "nessuna")}">
+        ${s.b.map(x => `<i style="left:${pos(x.da)}%;width:${(pos(x.a) - pos(x.da)).toFixed(2)}%" title="${hm(x.da)}–${hm(x.a)} ${esc(x.corsi.join(" · "))}"></i>`).join("")}
+        ${t >= T0 && t <= T1 ? `<u style="left:${pos(t)}%"></u>` : ""}</div></div>
+      <div class="what">${s.libera
+        ? (s.fino == null ? "Nessuna lezione per il resto della giornata" : `Poi: <b>${esc(s.corso) || "lezione"}</b>`)
+        : `Ora: <b>${esc(s.corso) || "lezione"}</b>${s.poi != null ? `<br>Poi libera fino alle ${hm(s.poi)}` : "<br>Poi libera per il resto della giornata"}`}</div>
+    </div>`).join("") : `<div class="empty">Nessuna aula corrisponde ai filtri.</div>`;
+}
+
+function fmtData(iso){ const [y, m, d] = iso.split("-"); return `${+d}/${+m}/${y}`; }
+
+function footer(){
+  const f = orari.fonti || [];
+  $("sub").textContent = orari.anno_accademico
+    ? `Orari ufficiali del ${orari.semestre}° semestre, a.a. ${orari.anno_accademico} · aggiornati da soli ogni notte`
+    : "In attesa del primo aggiornamento degli orari";
+  $("foot").innerHTML = `<p>Dati letti in automatico dagli <a href="https://www.unicas.it/didattica/segreterie-didattiche/ufficio-per-la-didattica-area-di-ingegneria/orario-delle-lezioni/">orari delle lezioni</a> e dall'<a href="https://www.unicas.it/didattica/segreterie-didattiche/ufficio-per-la-didattica-area-di-ingegneria/aule-didattiche-e-informatiche/">elenco delle aule</a> di Ingegneria UNICAS.
+    ${stato.ultimo_controllo ? `Ultimo controllo: ${esc(new Date(stato.ultimo_controllo).toLocaleString("it-IT",{timeZone:"Europe/Rome",dateStyle:"short",timeStyle:"short"}))}.` : ""}
+    Esami, recuperi, seminari e variazioni dell'ultimo minuto non sono inclusi: in caso di dubbio fa fede l'orario ufficiale.</p>
+    ${f.length ? `<p>PDF usati: ${f.map(x => `<a href="${esc(x.url)}">${esc(x.titolo)}</a>`).join(" · ")}</p>` : ""}
+    ${(stato.avvisi || []).length ? `<p>Avvisi dell'ultimo aggiornamento: ${stato.avvisi.map(esc).join(" · ")}</p>` : ""}`;
+}
+
+async function carica(){
+  const get = async n => { const r = await fetch(`data/${n}.json?t=${Date.now()}`); if (!r.ok) throw new Error(n); return r.json(); };
+  try {
+    [aule, orari, stato] = await Promise.all([get("aule"), get("orari"), get("stato")]);
+    orari.occupazione = orari.occupazione || {};
+  } catch (e) {
+    $("rows").innerHTML = `<div class="empty">Non riesco a caricare i dati (${esc(e.message)}). Riprova tra poco.</div>`;
+    return;
+  }
+  footer(); render();
+}
+
+document.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => {
+  const f = b.dataset.f, v = b.dataset.v;
+  if (f === "tipo"){ filtro.tipo = filtro.tipo ? null : v; b.setAttribute("aria-pressed", String(!!filtro.tipo)); }
+  else { filtro.stato = v; document.querySelectorAll('.chip[data-f="stato"]').forEach(c => c.setAttribute("aria-pressed", String(c === b))); }
+  render();
+}));
+$("cerca").addEventListener("input", e => { filtro.q = e.target.value.trim(); render(); });
+const scegli = () => {
+  const [h, m] = ($("orario").value || "").split(":").map(Number);
+  if (Number.isFinite(h)) { manuale = {g: +$("giorno").value, t: h*60 + (m || 0)}; render(); }
+};
+$("giorno").addEventListener("change", scegli);
+$("orario").addEventListener("change", scegli);
+$("adesso").addEventListener("click", () => { manuale = null; impostaControlli(); render(); });
+function impostaControlli(){ const n = adessoRoma(); $("giorno").value = n.g; $("orario").value = hm(n.t); }
+
+impostaControlli();
+carica();
+setInterval(() => { if (!manuale) { impostaControlli(); render(); } }, 30000);
+setInterval(carica, 30 * 60000);
+}
+</script>
+</body>
+</html>
