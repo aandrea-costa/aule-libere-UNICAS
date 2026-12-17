@@ -1,6 +1,9 @@
 {
- "ultimo_controllo": "2026-12-16T03:00+01:00",
+ "ultimo_controllo": "2026-12-17T03:15+01:00",
  "esito": "ok",
  "messaggio": "Orari del 1° semestre 2026/2027 letti da 5 PDF.",
- "avvisi": []
+ "avvisi": [
+  "Non riesco a leggere Laurea magistrale – 2° anno – 1° semestre: HTTPSConnectionPool(host='www.unicas.it', port=443): Read timed out.",
+  "Nessuna lezione a Cassino trovata in: Laurea magistrale – 2° anno – 1° semestre"
+ ]
 }

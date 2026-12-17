@@ -1,7 +1,7 @@
 {
  "anno_accademico": "2026/2027",
  "semestre": 1,
- "aggiornato": "2026-12-16T03:00+01:00",
+ "aggiornato": "2026-12-17T03:15+01:00",
  "periodo": {
   "inizio": "2026-09-21",
   "fine": "2026-12-23"
@@ -31,7 +31,7 @@
   {
    "titolo": "Laurea magistrale – 2° anno – 1° semestre",
    "url": "https://www.unicas.it/media/4cxniery/new__lm-2-anno-1sem-2026-2027.pdf",
-   "lezioni": 136
+   "lezioni": 0
   }
  ],
  "occupazione": {
@@ -59,20 +59,6 @@
    },
    {
     "g": 1,
-    "da": 540,
-    "a": 720,
-    "corso": "Corrosione e protezione dei materiali",
-    "fonte": 4
-   },
-   {
-    "g": 1,
-    "da": 720,
-    "a": 840,
-    "corso": "Prog. Avanzata di Strutture Meccaniche",
-    "fonte": 4
-   },
-   {
-    "g": 1,
     "da": 900,
     "a": 1080,
     "corso": "Methods of applied mathematics",
@@ -91,13 +77,6 @@
     "a": 840,
     "corso": "ADVANCED HYDRAULICS",
     "fonte": 3
-   },
-   {
-    "g": 2,
-    "da": 900,
-    "a": 1080,
-    "corso": "Impianti termotecnici e da fonti rinnovabili",
-    "fonte": 4
    },
    {
     "g": 3,
@@ -126,37 +105,9 @@
     "a": 1080,
     "corso": "PRINCIPLES OF STRUCTURAL DESIGN",
     "fonte": 1
-   },
-   {
-    "g": 4,
-    "da": 540,
-    "a": 720,
-    "corso": "COMPLEMENTI DI COSTRUZIONE DI STRADE, FERROVIE ED AEROPORTI",
-    "fonte": 4
-   },
-   {
-    "g": 4,
-    "da": 720,
-    "a": 840,
-    "corso": "IMPIANTI DI TRATTAMENTO DELLE ACQUE REFLUE",
-    "fonte": 4
-   },
-   {
-    "g": 4,
-    "da": 900,
-    "a": 1020,
-    "corso": "IMPIANTI DI TRATTAMENTO DELLE ACQUE REFLUE",
-    "fonte": 4
    }
   ],
   "1.2": [
-   {
-    "g": 0,
-    "da": 540,
-    "a": 660,
-    "corso": "ENVIRONMENTAL CONFORT AND AIR QUALITY",
-    "fonte": 4
-   },
    {
     "g": 0,
     "da": 660,
@@ -177,13 +128,6 @@
     "a": 720,
     "corso": "Macchine e Sistemi Energetici",
     "fonte": 2
-   },
-   {
-    "g": 1,
-    "da": 720,
-    "a": 840,
-    "corso": "Robotica Medica",
-    "fonte": 4
    },
    {
     "g": 1,
@@ -240,20 +184,6 @@
     "a": 660,
     "corso": "Convertitori",
     "fonte": 2
-   },
-   {
-    "g": 4,
-    "da": 660,
-    "a": 780,
-    "corso": "WATER MANAGEMENT",
-    "fonte": 4
-   },
-   {
-    "g": 4,
-    "da": 900,
-    "a": 1020,
-    "corso": "ENVIRONMENTAL CONFORT AND AIR QUALITY",
-    "fonte": 4
    }
   ],
   "1.3": [
@@ -273,38 +203,10 @@
    },
    {
     "g": 0,
-    "da": 720,
-    "a": 840,
-    "corso": "Sistemi robotici e meccatronici",
-    "fonte": 4
-   },
-   {
-    "g": 0,
     "da": 900,
     "a": 1080,
     "corso": "Complementi di Idraulica --------------------------- Idraulica ambientale",
     "fonte": 3
-   },
-   {
-    "g": 1,
-    "da": 540,
-    "a": 660,
-    "corso": "Elettronica di potenza",
-    "fonte": 4
-   },
-   {
-    "g": 1,
-    "da": 660,
-    "a": 840,
-    "corso": "Progettazione di macchine elettriche",
-    "fonte": 4
-   },
-   {
-    "g": 1,
-    "da": 900,
-    "a": 1020,
-    "corso": "Gestione e controllo dei sistemi elettrici",
-    "fonte": 4
    },
    {
     "g": 2,
@@ -326,27 +228,6 @@
     "a": 1020,
     "corso": "Complementi di Idraulica --------------------------- Idraulica ambientale",
     "fonte": 3
-   },
-   {
-    "g": 3,
-    "da": 600,
-    "a": 720,
-    "corso": "Digital communications",
-    "fonte": 4
-   },
-   {
-    "g": 3,
-    "da": 720,
-    "a": 840,
-    "corso": "Microwave theory and devices",
-    "fonte": 4
-   },
-   {
-    "g": 3,
-    "da": 900,
-    "a": 1020,
-    "corso": "Progettazione di macchine elettriche",
-    "fonte": 4
    },
    {
     "g": 4,
@@ -377,69 +258,6 @@
     "a": 720,
     "corso": "Information theory",
     "fonte": 3
-   },
-   {
-    "g": 0,
-    "da": 720,
-    "a": 780,
-    "corso": "PROGETTO DI STRUTTURE",
-    "fonte": 4
-   },
-   {
-    "g": 0,
-    "da": 900,
-    "a": 1020,
-    "corso": "Corrosione e protezione dei materiali",
-    "fonte": 4
-   },
-   {
-    "g": 1,
-    "da": 660,
-    "a": 780,
-    "corso": "Microwave theory and devices",
-    "fonte": 4
-   },
-   {
-    "g": 1,
-    "da": 900,
-    "a": 1020,
-    "corso": "Sistemi robotici",
-    "fonte": 4
-   },
-   {
-    "g": 2,
-    "da": 660,
-    "a": 840,
-    "corso": "Electronics for communication systems",
-    "fonte": 4
-   },
-   {
-    "g": 2,
-    "da": 840,
-    "a": 1020,
-    "corso": "FEM Elementi finiti per l'analisi delle sollecitazioni",
-    "fonte": 4
-   },
-   {
-    "g": 3,
-    "da": 540,
-    "a": 720,
-    "corso": "Ge s ti o n e a m b i e n t a le e b io p r o t e z io n e d e g li ambienti indoor",
-    "fonte": 4
-   },
-   {
-    "g": 3,
-    "da": 720,
-    "a": 840,
-    "corso": "Design of electronic systems",
-    "fonte": 4
-   },
-   {
-    "g": 4,
-    "da": 660,
-    "a": 840,
-    "corso": "Robotica medica",
-    "fonte": 4
    }
   ],
   "1N.1": [
@@ -487,24 +305,10 @@
    },
    {
     "g": 2,
-    "da": 540,
-    "a": 660,
-    "corso": "Elettronica Digitale",
-    "fonte": 4
-   },
-   {
-    "g": 2,
     "da": 660,
     "a": 780,
     "corso": "Controlli automatici",
     "fonte": 1
-   },
-   {
-    "g": 3,
-    "da": 540,
-    "a": 660,
-    "corso": "Applied metallurgy",
-    "fonte": 4
    },
    {
     "g": 3,
@@ -579,13 +383,6 @@
     "fonte": 2
    },
    {
-    "g": 1,
-    "da": 840,
-    "a": 1020,
-    "corso": "Energetica",
-    "fonte": 4
-   },
-   {
     "g": 2,
     "da": 540,
     "a": 720,
@@ -615,16 +412,9 @@
    },
    {
     "g": 3,
-    "da": 780,
-    "a": 900,
-    "corso": "Sistemi di misura distribuiti",
-    "fonte": 4
-   },
-   {
-    "g": 3,
     "da": 900,
     "a": 1080,
-    "corso": "Artificial Intelligence · Intelligenza artificiale",
+    "corso": "Artificial Intelligence",
     "fonte": 3
    },
    {
@@ -694,13 +484,6 @@
    },
    {
     "g": 2,
-    "da": 540,
-    "a": 660,
-    "corso": "Advanced Manufacturing Process",
-    "fonte": 4
-   },
-   {
-    "g": 2,
     "da": 660,
     "a": 780,
     "corso": "Teoria dei segnali",
@@ -728,13 +511,6 @@
     "fonte": 1
    },
    {
-    "g": 3,
-    "da": 840,
-    "a": 900,
-    "corso": "Ingegneria Costiera e Impianti Speciali Idraulici",
-    "fonte": 4
-   },
-   {
     "g": 4,
     "da": 540,
     "a": 660,
@@ -752,7 +528,7 @@
     "g": 4,
     "da": 900,
     "a": 1080,
-    "corso": "Material Science and Engineering II · Materials Science and Engineering II",
+    "corso": "Material Science and Engineering II",
     "fonte": 3
    }
   ],
@@ -766,24 +542,10 @@
    },
    {
     "g": 0,
-    "da": 660,
-    "a": 780,
-    "corso": "Sistemi di misura distribuiti",
-    "fonte": 4
-   },
-   {
-    "g": 0,
     "da": 900,
     "a": 1080,
     "corso": "Macchine e Sistemi Energetici",
     "fonte": 2
-   },
-   {
-    "g": 1,
-    "da": 540,
-    "a": 720,
-    "corso": "Sistemi di misura distribuiti",
-    "fonte": 4
    },
    {
     "g": 1,
@@ -873,24 +635,10 @@
    },
    {
     "g": 0,
-    "da": 720,
-    "a": 780,
-    "corso": "SISTEM A ZI O N E D E I BACINI ID R O G R A F IC I",
-    "fonte": 4
-   },
-   {
-    "g": 0,
     "da": 840,
     "a": 1020,
     "corso": "Teoria dei circuiti",
     "fonte": 1
-   },
-   {
-    "g": 1,
-    "da": 540,
-    "a": 720,
-    "corso": "IMPIANTI DI TRATTAMENTO DELLE ACQUE REFLUE Ingegneria Costiera e Impianti Speciali Idrauli",
-    "fonte": 4
    },
    {
     "g": 1,
@@ -966,13 +714,6 @@
   "1S.1/A": [
    {
     "g": 0,
-    "da": 540,
-    "a": 660,
-    "corso": "Progettazione di macchine elettriche",
-    "fonte": 4
-   },
-   {
-    "g": 0,
     "da": 660,
     "a": 780,
     "corso": "Elettronica",
@@ -1005,90 +746,6 @@
     "a": 1020,
     "corso": "Costruzioni idrauliche",
     "fonte": 2
-   },
-   {
-    "g": 2,
-    "da": 540,
-    "a": 720,
-    "corso": "PROGETTO DI STRUTTURE",
-    "fonte": 4
-   },
-   {
-    "g": 2,
-    "da": 720,
-    "a": 840,
-    "corso": "C O M P LE M E N T I D I COST R U Z IO N E D I S T RA DE, FERROVIE ED AEROPORTI",
-    "fonte": 4
-   },
-   {
-    "g": 2,
-    "da": 720,
-    "a": 780,
-    "corso": "C O M P LE M E N T I D I COST R U Z IO N E D I S T RA DE, FERROVIE ED AEROPORTI",
-    "fonte": 4
-   },
-   {
-    "g": 2,
-    "da": 780,
-    "a": 840,
-    "corso": "COM P L E M EN T I D I C O S T R U Z IO NE D I S T RA DE , F E R R O V I E E D AEROPORTI",
-    "fonte": 4
-   },
-   {
-    "g": 2,
-    "da": 900,
-    "a": 1020,
-    "corso": "C O M P LE M E N T I D I COST R U Z IO N E D I S T RA DE, FERROVIE ED AEROPORTI",
-    "fonte": 4
-   },
-   {
-    "g": 2,
-    "da": 900,
-    "a": 960,
-    "corso": "C O M P LE M E N T I D I COST R U Z IO N E D I S T RA DE, FERROVIE ED AEROPORTI",
-    "fonte": 4
-   },
-   {
-    "g": 2,
-    "da": 960,
-    "a": 1020,
-    "corso": "COM P L E M EN T I D I C O S T R U Z IO NE D I S T RA DE , F E R R O V I E E D AEROPORTI",
-    "fonte": 4
-   },
-   {
-    "g": 3,
-    "da": 540,
-    "a": 660,
-    "corso": "Motori a combustione interna e sistemi ibridi di trazione",
-    "fonte": 4
-   },
-   {
-    "g": 3,
-    "da": 660,
-    "a": 840,
-    "corso": "DISPOSITIVI ELETTROCHIMICI PER LA TRANSIZIONE ENERGETICA",
-    "fonte": 4
-   },
-   {
-    "g": 3,
-    "da": 900,
-    "a": 960,
-    "corso": "DISPOSITIVI ELETTROCHIMICI PER LA TRANSIZIONE ENERGETICA",
-    "fonte": 4
-   },
-   {
-    "g": 3,
-    "da": 960,
-    "a": 1020,
-    "corso": "Impianti termotecnici e da fonti rinnovabili",
-    "fonte": 4
-   },
-   {
-    "g": 4,
-    "da": 540,
-    "a": 660,
-    "corso": "Gestione ambientale e bioprotezione degli ambienti indoor",
-    "fonte": 4
    },
    {
     "g": 4,
@@ -1136,24 +793,10 @@
    },
    {
     "g": 2,
-    "da": 540,
-    "a": 660,
-    "corso": "Telecommunications systems",
-    "fonte": 4
-   },
-   {
-    "g": 2,
     "da": 660,
     "a": 840,
     "corso": "Electromagnetic field theory",
     "fonte": 3
-   },
-   {
-    "g": 2,
-    "da": 900,
-    "a": 1020,
-    "corso": "Digital communications",
-    "fonte": 4
    },
    {
     "g": 3,
@@ -1168,13 +811,6 @@
     "a": 840,
     "corso": "Tecnologia meccanica II",
     "fonte": 3
-   },
-   {
-    "g": 3,
-    "da": 840,
-    "a": 1020,
-    "corso": "Sistemi robotici e meccatronici",
-    "fonte": 4
    },
    {
     "g": 4,
@@ -1200,27 +836,6 @@
     "fonte": 2
    },
    {
-    "g": 0,
-    "da": 660,
-    "a": 780,
-    "corso": "Sistemi di misura distribuiti",
-    "fonte": 4
-   },
-   {
-    "g": 0,
-    "da": 840,
-    "a": 960,
-    "corso": "Elettronica Digitale",
-    "fonte": 4
-   },
-   {
-    "g": 1,
-    "da": 540,
-    "a": 720,
-    "corso": "Sistemi di misura distribuiti",
-    "fonte": 4
-   },
-   {
     "g": 1,
     "da": 840,
     "a": 1020,
@@ -1240,13 +855,6 @@
     "a": 660,
     "corso": "In st r u m e n ta t io n a n d m e a s ur e m e n t s f o r communication systems · In st r u m e n ta t io n a n d m e a s ur e m e n t s f o r medical system",
     "fonte": 3
-   },
-   {
-    "g": 3,
-    "da": 780,
-    "a": 840,
-    "corso": "Sistemi di misura distribuiti",
-    "fonte": 4
    },
    {
     "g": 3,
@@ -1300,20 +908,6 @@
     "fonte": 2
    },
    {
-    "g": 1,
-    "da": 900,
-    "a": 1020,
-    "corso": "Sistemi robotici e meccatronici",
-    "fonte": 4
-   },
-   {
-    "g": 2,
-    "da": 540,
-    "a": 720,
-    "corso": "SISTEMAZIONE DEI BACINI IDROGRAFICI",
-    "fonte": 4
-   },
-   {
     "g": 2,
     "da": 720,
     "a": 840,
@@ -1347,37 +941,9 @@
     "a": 1020,
     "corso": "Ingegneria sanitaria ambientale",
     "fonte": 2
-   },
-   {
-    "g": 4,
-    "da": 540,
-    "a": 660,
-    "corso": "FEM Elementi finiti per l'analisi delle sollecitazioni",
-    "fonte": 4
-   },
-   {
-    "g": 4,
-    "da": 660,
-    "a": 840,
-    "corso": "Prog. Avanzata di Strutture Meccaniche",
-    "fonte": 4
-   },
-   {
-    "g": 4,
-    "da": 900,
-    "a": 1020,
-    "corso": "Corrosione e protezione dei materiali",
-    "fonte": 4
    }
   ],
   "1S.4": [
-   {
-    "g": 0,
-    "da": 540,
-    "a": 660,
-    "corso": "Sistemi robotici",
-    "fonte": 4
-   },
    {
     "g": 0,
     "da": 660,
@@ -1414,13 +980,6 @@
     "fonte": 2
    },
    {
-    "g": 1,
-    "da": 840,
-    "a": 1020,
-    "corso": "Electronics for communication systems",
-    "fonte": 4
-   },
-   {
     "g": 2,
     "da": 540,
     "a": 660,
@@ -1443,45 +1002,10 @@
    },
    {
     "g": 3,
-    "da": 540,
-    "a": 720,
-    "corso": "Gestione e controllo dei sistemi elettrici",
-    "fonte": 4
-   },
-   {
-    "g": 3,
-    "da": 720,
-    "a": 840,
-    "corso": "Elettronica di potenza",
-    "fonte": 4
-   },
-   {
-    "g": 3,
     "da": 900,
     "a": 1020,
     "corso": "FLUID MECHANICS",
     "fonte": 2
-   },
-   {
-    "g": 4,
-    "da": 540,
-    "a": 660,
-    "corso": "Telecommunications systems",
-    "fonte": 4
-   },
-   {
-    "g": 4,
-    "da": 660,
-    "a": 780,
-    "corso": "Microwave theory and devices",
-    "fonte": 4
-   },
-   {
-    "g": 4,
-    "da": 840,
-    "a": 960,
-    "corso": "Digital communications",
-    "fonte": 4
    }
   ],
   "1S.5": [
@@ -1500,13 +1024,6 @@
     "fonte": 3
    },
    {
-    "g": 0,
-    "da": 900,
-    "a": 1020,
-    "corso": "Gestione e controllo dei sistemi elettrici",
-    "fonte": 4
-   },
-   {
     "g": 1,
     "da": 540,
     "a": 720,
@@ -1517,7 +1034,7 @@
     "g": 1,
     "da": 720,
     "a": 840,
-    "corso": "Artificial Intelligence · Intelligenza artificiale",
+    "corso": "Artificial Intelligence",
     "fonte": 3
    },
    {
@@ -1533,13 +1050,6 @@
     "a": 720,
     "corso": "Misure elettriche",
     "fonte": 3
-   },
-   {
-    "g": 2,
-    "da": 720,
-    "a": 840,
-    "corso": "Energetica",
-    "fonte": 4
    },
    {
     "g": 2,
@@ -1568,44 +1078,9 @@
     "a": 1020,
     "corso": "Misure elettriche",
     "fonte": 3
-   },
-   {
-    "g": 4,
-    "da": 540,
-    "a": 720,
-    "corso": "DISPOSITIVI ELETTROCHIMICI PER LA TRANSIZIONE ENERGETICA",
-    "fonte": 4
-   },
-   {
-    "g": 4,
-    "da": 720,
-    "a": 840,
-    "corso": "Energetica",
-    "fonte": 4
-   },
-   {
-    "g": 4,
-    "da": 900,
-    "a": 1080,
-    "corso": "Impianti termotecnici e da fonti rinnovabili",
-    "fonte": 4
    }
   ],
   "2.1": [
-   {
-    "g": 0,
-    "da": 540,
-    "a": 720,
-    "corso": "Metallurgia II",
-    "fonte": 4
-   },
-   {
-    "g": 0,
-    "da": 720,
-    "a": 840,
-    "corso": "Applied metallurgy",
-    "fonte": 4
-   },
    {
     "g": 0,
     "da": 900,
@@ -1643,13 +1118,6 @@
    },
    {
     "g": 2,
-    "da": 660,
-    "a": 780,
-    "corso": "Design of electronic systems",
-    "fonte": 4
-   },
-   {
-    "g": 2,
     "da": 900,
     "a": 1080,
     "corso": "Introduzione alla ingegneria civile e ambientale",
@@ -1657,154 +1125,28 @@
    },
    {
     "g": 3,
-    "da": 540,
-    "a": 720,
-    "corso": "Elettronica Digitale",
-    "fonte": 4
-   },
-   {
-    "g": 3,
     "da": 900,
     "a": 1020,
     "corso": "Ricerca operativa",
     "fonte": 3
-   },
-   {
-    "g": 4,
-    "da": 660,
-    "a": 780,
-    "corso": "Advanced Manufacturing Process",
-    "fonte": 4
    }
   ],
   "2.2": [
-   {
-    "g": 0,
-    "da": 540,
-    "a": 720,
-    "corso": "Rapp.ne Tecnica e Progettuale Rapp.ne e Gestione del Territorio ________________________ A",
-    "fonte": 4
-   },
    {
     "g": 0,
     "da": 720,
     "a": 840,
     "corso": "Teoria dei sistemi",
     "fonte": 3
-   },
-   {
-    "g": 0,
-    "da": 900,
-    "a": 1080,
-    "corso": "BIM DESIGN PROCESS",
-    "fonte": 4
-   },
-   {
-    "g": 1,
-    "da": 540,
-    "a": 720,
-    "corso": "IMPIANTI DI TRATTAMENTO DELLE ACQUE REFLUE Ingegneria Costiera e Impianti Speciali Idrauli",
-    "fonte": 4
-   },
-   {
-    "g": 1,
-    "da": 720,
-    "a": 840,
-    "corso": "Rapp.ne Tecnica e Progettuale Rapp.ne e Gestione del Territorio _ _ _ _ _ _ _ _ _ _ _ _ _ ",
-    "fonte": 4
-   },
-   {
-    "g": 1,
-    "da": 900,
-    "a": 1020,
-    "corso": "Rapp.ne Tecnica e Progettuale Rapp.ne e Gestione del Territorio _ _ _ _ _ _ _ _ _ _ _ _ _ ",
-    "fonte": 4
-   },
-   {
-    "g": 2,
-    "da": 540,
-    "a": 660,
-    "corso": "Prog. Avanzata di Strutture Meccaniche",
-    "fonte": 4
-   },
-   {
-    "g": 2,
-    "da": 660,
-    "a": 780,
-    "corso": "Metallurgia II",
-    "fonte": 4
-   },
-   {
-    "g": 3,
-    "da": 540,
-    "a": 660,
-    "corso": "Metallurgia II",
-    "fonte": 4
-   },
-   {
-    "g": 3,
-    "da": 660,
-    "a": 780,
-    "corso": "FE M E l em e n ti f i n i ti p er l ' a n ali s i d e l l e sollecitazioni",
-    "fonte": 4
    }
   ],
   "2N.1": [
-   {
-    "g": 0,
-    "da": 540,
-    "a": 720,
-    "corso": "Rapp.ne Tecnica e Progettuale Rapp.ne e Gestione del Territorio ________________________ A",
-    "fonte": 4
-   },
    {
     "g": 0,
     "da": 780,
     "a": 960,
     "corso": "Instrumentation and measurements for communication systems · Instrumentation and measurements for medical systems",
     "fonte": 3
-   },
-   {
-    "g": 1,
-    "da": 540,
-    "a": 720,
-    "corso": "Motori a combustione interna e sistemi ibridi di trazione",
-    "fonte": 4
-   },
-   {
-    "g": 1,
-    "da": 720,
-    "a": 840,
-    "corso": "Rapp.ne Tecnica e Progettuale Rapp.ne e Gestione del Territorio _ _ _ _ _ _ _ _ _ _ _ _ _ ",
-    "fonte": 4
-   },
-   {
-    "g": 1,
-    "da": 900,
-    "a": 1020,
-    "corso": "Rapp.ne Tecnica e Progettuale Rapp.ne e Gestione del Territorio _ _ _ _ _ _ _ _ _ _ _ _ _ ",
-    "fonte": 4
-   },
-   {
-    "g": 2,
-    "da": 540,
-    "a": 660,
-    "corso": "ENVIRONMENTAL CONFORT AND AIR QUALITY",
-    "fonte": 4
-   },
-   {
-    "g": 2,
-    "da": 660,
-    "a": 780,
-    "corso": "WATER MANAGEMENT",
-    "fonte": 4
-   },
-   {
-    "g": 2,
-    "da": 840,
-    "a": 1020,
-    "corso": "BIM DESIGN PROCESS",
-    "fonte": 4
    },
    {
     "g": 4,
@@ -1916,13 +1258,6 @@
     "fonte": 1
    },
    {
-    "g": 0,
-    "da": 840,
-    "a": 1020,
-    "corso": "PROGETTO DI STRUTTURE",
-    "fonte": 4
-   },
-   {
     "g": 1,
     "da": 540,
     "a": 660,
@@ -1996,13 +1331,6 @@
   "2S.1": [
    {
     "g": 0,
-    "da": 540,
-    "a": 660,
-    "corso": "Robotica medica",
-    "fonte": 4
-   },
-   {
-    "g": 0,
     "da": 660,
     "a": 780,
     "corso": "Italian Language and Culture",
@@ -2052,13 +1380,6 @@
    },
    {
     "g": 3,
-    "da": 540,
-    "a": 720,
-    "corso": "Ingegneria Costiera e Impianti Speciali Idraulici",
-    "fonte": 4
-   },
-   {
-    "g": 3,
     "da": 720,
     "a": 840,
     "corso": "Italian Language and Culture I",
@@ -2100,13 +1421,6 @@
     "a": 780,
     "corso": "Analisi matematica I",
     "fonte": 0
-   },
-   {
-    "g": 0,
-    "da": 840,
-    "a": 1020,
-    "corso": "SISTEM A ZI O N E D E I BACINI ID R O G R A F IC I",
-    "fonte": 4
    },
    {
     "g": 1,
@@ -2181,20 +1495,6 @@
   ],
   "2S.3": [
    {
-    "g": 0,
-    "da": 660,
-    "a": 840,
-    "corso": "Elettronica di potenza",
-    "fonte": 4
-   },
-   {
-    "g": 0,
-    "da": 840,
-    "a": 960,
-    "corso": "Elettronica Digitale",
-    "fonte": 4
-   },
-   {
     "g": 1,
     "da": 540,
     "a": 720,
@@ -2214,20 +1514,6 @@
     "a": 1080,
     "corso": "Termofluidodinamica",
     "fonte": 3
-   },
-   {
-    "g": 2,
-    "da": 540,
-    "a": 660,
-    "corso": "Motori a combustione interna e sistemi ibridi di trazione",
-    "fonte": 4
-   },
-   {
-    "g": 2,
-    "da": 660,
-    "a": 840,
-    "corso": "Sistemi robotici",
-    "fonte": 4
    },
    {
     "g": 2,
@@ -2335,13 +1621,6 @@
     "a": 660,
     "corso": "Principles of Computer Science",
     "fonte": 0
-   },
-   {
-    "g": 4,
-    "da": 660,
-    "a": 840,
-    "corso": "Robotica medica",
-    "fonte": 4
    },
    {
     "g": 4,
